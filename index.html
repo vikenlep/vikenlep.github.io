@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kun Li | AutoCAD Automation Engineer &amp; AI Visual / Motion Designer</title>
+  <meta name="description" content="Portfolio of Kun Li: Audit-clean AutoCAD DWG drafting, AutoLISP/Python CAD automation, 2K AI visual retypesetting, and programmatic 1080p/9:16 motion graphics." />
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --navy: #0F172A;
+      --navy-2: #1E293B;
+      --cad: #1B365D;
+      --cad-soft: #EFF6FF;
+      --vis: #0F4C5C;
+      --vis-soft: #ECFEFF;
+      --text: #1E293B;
+      --muted: #475569;
+      --border: #E2E8F0;
+      --radius: 12px;
+      --shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      color: #F8FAFC;
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+      gap: 16px;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.4px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      color: #7DD3FC;
+      border: 1px solid rgba(125, 211, 252, 0.25);
+    }
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      font-size: 0.9rem;
+      color: #CBD5E1;
+    }
+    .nav-links a:hover { color: #FFFFFF; }
+
+    /* Hero */
+    .hero {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(14, 165, 233, 0.14), transparent 42%),
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(135deg, #0F172A 0%, #172554 55%, #0F4C5C 100%);
+      background-size: auto, 32px 32px, 32px 32px, auto;
+      color: #F8FAFC;
+      padding: 64px 0 56px;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: #7DD3FC;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      margin: 0 0 14px;
+      font-size: clamp(1.55rem, 4vw, 2.85rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      overflow-wrap: break-word;
+    }
+    .hero-sub {
+      max-width: 760px;
+      font-size: 1.02rem;
+      color: #CBD5E1;
+      margin: 0 0 28px;
+      overflow-wrap: break-word;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 34px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      transition: transform 0.15s ease, background 0.15s ease;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: #38BDF8; color: #0F172A; }
+    .btn-primary:hover { background: #7DD3FC; }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      color: #F8FAFC;
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.18); }
+
+    .metrics-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .metric-box {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .metric-val {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.2;
+    }
+    .metric-lbl {
+      font-size: 0.8rem;
+      color: #94A3B8;
+      margin-top: 4px;
+    }
+
+    /* Section Header */
+    section { padding: 52px 0; }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+    .section-head h2 {
+      margin: 0 0 4px;
+      font-size: 1.55rem;
+      color: var(--navy);
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* Filter Pills */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    /* Project Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+    .card.hidden { display: none; }
+    .card-media {
+      background: #F1F5F9;
+      height: 245px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+      cursor: zoom-in;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .card-media.contain img {
+      object-fit: contain;
+      padding: 10px;
+      background: #FFFFFF;
+    }
+    .card-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+    .badge-cad { background: var(--cad-soft); color: var(--cad); }
+    .badge-vis { background: var(--vis-soft); color: var(--vis); }
+    .kpi {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.12rem;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+    .card p {
+      margin: 0 0 14px;
+      font-size: 0.91rem;
+      color: var(--muted);
+      flex: 1;
+    }
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .tag {
+      font-size: 0.76rem;
+      padding: 2px 8px;
+      border-radius: 5px;
+      background: #F1F5F9;
+      color: #334155;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .card-links {
+      display: flex;
+      gap: 14px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--cad);
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+    .card-links a:hover { text-decoration: underline; }
+
+    /* Open Source Strip */
+    .repos-section {
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .repo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .repo-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .repo-card h3 {
+      margin: 0 0 6px;
+      font-size: 1rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--cad);
+      word-break: break-word;
+    }
+    .repo-card p {
+      margin: 0 0 12px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .repo-link {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    /* Footer / Contact */
+    .contact-box {
+      background: var(--navy);
+      color: #F8FAFC;
+      border-radius: var(--radius);
+      padding: 34px 36px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .contact-box h2 { margin: 0 0 6px; font-size: 1.4rem; }
+    .contact-box p { margin: 0; color: #CBD5E1; font-size: 0.94rem; }
+    footer {
+      padding: 24px 0 36px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.9);
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 95vw;
+      max-height: 90vh;
+      border-radius: 8px;
+      background: #FFFFFF;
+    }
+
+    @media (max-width: 860px) {
+      .hero { padding: 36px 0 32px; }
+      .metrics-strip { grid-template-columns: 1fr; gap: 10px; }
+      .metric-val { font-size: 1.15rem; }
+      .grid, .repo-grid { grid-template-columns: minmax(0, 1fr); }
+      .card, .repo-card { min-width: 0; }
+      .nav-links { display: none; }
+      .contact-box { padding: 24px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span>KUN LI</span>
+        <span class="brand-tag">UTC+8 · US/EU Overlap</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#projects">Projects</a>
+        <a href="#opensource">Open Source</a>
+        <a href="#resumes">Resumes</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <span class="hero-eyebrow">Civil Engineering Honors · Automation &amp; Visual Engineering</span>
+      <h1>Audit-Clean AutoCAD DWGs &amp; Verified 2K Visual / Motion Systems</h1>
+      <p class="hero-sub">
+        I help architects, engineers, and commercial teams convert messy PDFs/scans into 100% ByLayer AutoCAD drawings,
+        automate multi-sheet CAD workflows via AutoLISP &amp; Python, and turn raw AI visuals into crisp print-ready assets and 1080p/9:16 motion videos.
+      </p>
+      <div class="hero-actions" id="resumes">
+        <a class="btn btn-primary" href="assets/Kun_Li_Resume_CAD_Automation.pdf" target="_blank">Download CAD &amp; Automation Resume (PDF)</a>
+        <a class="btn btn-secondary" href="assets/Kun_Li_Resume_AI_Visual_Motion.pdf" target="_blank">Download AI Visual &amp; Motion Resume (PDF)</a>
+        <a class="btn btn-secondary" href="https://github.com/vikenlep" target="_blank">GitHub @vikenlep</a>
+      </div>
+      <div class="metrics-strip">
+        <div class="metric-box">
+          <div class="metric-val">13 Sheets / 0</div>
+          <div class="metric-lbl">Headless A2 Mirroring · 0 Flipped Text</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">11,981 DWGs</div>
+          <div class="metric-lbl">Indexed w/ 78 Binary CTBs in 2.5s</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">42 / 42 Pass</div>
+          <div class="metric-lbl">2K AI Text Repair &amp; OpenCV QR QA</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">108s 1080p30</div>
+          <div class="metric-lbl">Programmatic Zero-Hard-Cut Motion</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Selected Engineering &amp; Visual Deliverables</h2>
+          <p>Click any preview image to inspect full resolution.</p>
+        </div>
+        <div class="filter-bar">
+          <button class="filter-btn active" data-filter="all">All Projects (6)</button>
+          <button class="filter-btn" data-filter="cad">CAD &amp; Automation (3)</button>
+          <button class="filter-btn" data-filter="visual">AI Visual &amp; Motion (3)</button>
+        </div>
+      </div>
+
+      <div class="grid">
+        <article class="card" data-cat="cad">
+          <div class="card-media contain" onclick="openLightbox('assets/cad_mirror_before_after.png')">
+            <img src="assets/cad_mirror_before_after.png" alt="Before and after headless AutoCAD 13-sheet mirroring" />
+          </div>
+          <div class="card-body">
+            <div class="badge-row">
+              <span class="badge badge-cad">CAD Automation</span>
+              <span class="kpi">13 A2 Sheets · 0 Flipped Text</span>
+            </div>
+            <h3>Headless AutoCAD 13-Sheet Floor Plan &amp; MEP Mirroring Pipeline</h3>
+            <p>
+              Built a pure-AutoLISP + Python <code>accoreconsole.exe</code> pipeline generating <code>MIR_*</code> twin blocks via 2D reflection matrices, safely recentering locked PaperSpace viewports, swapping 9 hot/cold plumbing pairs, and auditing every sheet.
+            </p>
+            <div class="tag-list">
+              <span class="tag">AutoCAD 2026</span><span class="tag">AutoLISP</span><span class="tag">accoreconsole</span><span class="tag">Python</span>
+            </div>
+            <div class="card-links">
+              <a href="https://github.com/vikenlep/autocad-headless-sheet-mirror" target="_blank">View Source on GitHub &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="cad">
+          <div class="card-media contain" onclick="openLightbox('assets/cad_siteplan_compare.jpg')">
+            <img src="assets/cad_siteplan_compare.jpg" alt="Perspective site photo to 11-layer native DWG comparison" />
+          </div>
+          <div class="card-body">
+            <div class="badge-row">
+              <span class="badge badge-cad">Image-to-DWG</span>
+              <span class="kpi">3.5s Build · 0 AUDIT Errors</span>
+            </div>
+            <h3>Raster Site Plan to 11-Layer Audit-Clean Native AutoCAD DWG</h3>
+            <p>
+              Converted a perspective site photograph into a semantic 144-entity native DWG/DXF/ISO A3 PDF across 11 layers with 5 standardized Layer-0 blocks, 100% ByLayer properties, 0 stray Layer-0 geometry, and automated overlay diff QA.
+            </p>
+            <div class="tag-list">
+              <span class="tag">PDF/Image-to-DWG</span><span class="tag">ByLayer 100%</span><span class="tag">AUDIT=0</span><span class="tag">Python</span>
+            </div>
+            <div class="card-links">
+              <a href="https://github.com/vikenlep/autocad-ctb-and-headless-audit" target="_blank">View DWG Auditor Tool &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="cad">
+          <div class="card-media contain" onclick="openLightbox('assets/cad_elevation_standard.png')">
+            <img src="assets/cad_elevation_standard.png" alt="Standardized commercial retail elevation CAD output" />
+          </div>
+          <div class="card-body">
+            <div class="badge-row">
+              <span class="badge badge-cad">Standards &amp; MCP</span>
+              <span class="kpi">11,981 DWGs · 78 CTBs</span>
+            </div>
+            <h3>Commercial CAD Standards Profiler, Binary CTB Parser &amp; MCP Bridge</h3>
+            <p>
+              Parsed proprietary PIA <code>CTBVER1</code>/zlib plot tables and audited cross-typology DWGs headlessly (0 failures), paired with a 35-tool FastMCP + <code>pywin32</code> COM server producing clean architectural elevations.
+            </p>
+            <div class="tag-list">
+              <span class="tag">PIA CTB Parser</span><span class="tag">FastMCP</span><span class="tag">pywin32 COM</span><span class="tag">Monochrome CTB</span>
+            </div>
+            <div class="card-links">
+              <a href="https://github.com/vikenlep/autocad-ctb-and-headless-audit" target="_blank">View CTB Parser &amp; Tests &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="visual">
+          <div class="card-media" onclick="openLightbox('assets/motion_riemann_plane.png')">
+            <img src="assets/motion_riemann_plane.png" alt="Programmatic 1080p Riemann Hypothesis complex plane frame" />
+          </div>
+          <div class="card-body">
+            <div class="badge-row">
+              <span class="badge badge-vis">Programmatic Motion</span>
+              <span class="kpi">108s 1080p30 · 6 Morphs</span>
+            </div>
+            <h3>1080p Continuous-Shot Math Explainer Video (Riemann Hypothesis)</h3>
+            <p>
+              Rendered a 107.8-second broadcast-smooth explainer via 8-core parallel Python/NumPy/Pillow with 1/4-res optical bloom, 6 zero-hard-cut geometric morphs, 11-segment TTS sync, and procedural ambient BGM via FFmpeg.
+            </p>
+            <div class="tag-list">
+              <span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">Pillow Bloom</span><span class="tag">FFmpeg CRF 17</span>
+            </div>
+            <div class="card-links">
+              <a href="https://github.com/vikenlep/riemann-programmatic-motion" target="_blank">View Renderer Source &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="visual">
+          <div class="card-media contain" onclick="openLightbox('assets/motion_kineta_sheet.jpg')">
+            <img src="assets/motion_kineta_sheet.jpg" alt="9:16 vertical product launch motion contact sheet" />
+          </div>
+          <div class="card-body">
+            <div class="badge-row">
+              <span class="badge badge-vis">9:16 Commercial</span>
+              <span class="kpi">1080&times;1920 · 360px QA</span>
+            </div>
+            <h3>Vertical 9:16 Product Launch Motion Commercial (KINETA ONE Concept)</h3>
+            <p>
+              Directed an 18-second interactive showcase featuring frame-0 pain-point hook, radial dark-studio transition, tactile 6-step rotary UI animation, custom BGM/SFX sync, and strict 360px mobile safe-zone verification.
+            </p>
+            <div class="tag-list">
+              <span class="tag">1080x1920</span><span class="tag">Safe-Zone QA</span><span class="tag">Audio Sync</span><span class="tag">CSS/JS Motion</span>
+            </div>
+            <div class="card-links">
+              <a href="#contact">Request Full MP4 Reel &rarr;</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" data-cat="visual">
+          <div class="card-media contain" onclick="openLightbox('assets/visual_ecom_cutout.png')">
+            <img src="assets/visual_ecom_cutout.png" alt="Pure white #FFFFFF e-commerce SKU cutout deliverable" />
+          </div>
+          <div class="card-body">
+            <div class="badge-row">
+              <span class="badge badge-vis">AI Visual &amp; E-Com</span>
+              <span class="kpi">42/42 QR Pass · 2K Print</span>
+            </div>
+            <h3>2K AI Text Repair Engine, E-Commerce Suites &amp; Vector Brand Kits</h3>
+            <p>
+              Engineered a 42-poster 2K Laplacian reconstruction &amp; variable-font retypesetting pipeline (42/42 OpenCV QR pass, median MAD 0.423), alongside pure <code>#FFFFFF</code> e-commerce cutouts, detail scrolls, and SVG/PDF/CDR brand packs.
+            </p>
+            <div class="tag-list">
+              <span class="tag">OpenCV QR QA</span><span class="tag">2K Retypeset</span><span class="tag">SVG/PDF/CDR</span><span class="tag">python-pptx</span>
+            </div>
+            <div class="card-links">
+              <a href="#contact">Request Before/After Samples &rarr;</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="repos-section" id="opensource">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <h2>Open-Source Engineering Repositories</h2>
+          <p>Clean, MIT-licensed Python &amp; AutoLISP toolkits extracted from real production workflows.</p>
+        </div>
+      </div>
+      <div class="repo-grid">
+        <div class="repo-card">
+          <div>
+            <h3>autocad-ctb-and-headless-audit</h3>
+            <p>Pure-Python binary PIA CTBVER1 plot-style parser + read-only headless accoreconsole.exe DWG auditor with unit tests.</p>
+          </div>
+          <a class="repo-link" href="https://github.com/vikenlep/autocad-ctb-and-headless-audit" target="_blank">github.com/vikenlep/autocad-ctb-and-headless-audit &rarr;</a>
+        </div>
+        <div class="repo-card">
+          <div>
+            <h3>autocad-headless-sheet-mirror</h3>
+            <p>AutoLISP + Python multi-sheet mirroring engine using MIR_* twin-block synthesis and locked viewport recentering.</p>
+          </div>
+          <a class="repo-link" href="https://github.com/vikenlep/autocad-headless-sheet-mirror" target="_blank">github.com/vikenlep/autocad-headless-sheet-mirror &rarr;</a>
+        </div>
+        <div class="repo-card">
+          <div>
+            <h3>riemann-programmatic-motion</h3>
+            <p>Multi-core Python/NumPy/Pillow 1080p continuous-shot math animation renderer with optical bloom &amp; procedural audio.</p>
+          </div>
+          <a class="repo-link" href="https://github.com/vikenlep/riemann-programmatic-motion" target="_blank">github.com/vikenlep/riemann-programmatic-motion &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="contact-box">
+        <div>
+          <h2>Ready to Turn Messy Drafts Into Verified Deliverables?</h2>
+          <p>Kun Li · Chongqing University Civil Engineering Honors · UTC+8 (Flexible US/EU Overlap) · <strong>vikenlep64@gmail.com</strong></p>
+        </div>
+        <div class="hero-actions" style="margin:0;">
+          <a class="btn btn-primary" href="mailto:vikenlep64@gmail.com">Email vikenlep64@gmail.com</a>
+          <a class="btn btn-secondary" href="https://github.com/vikenlep" target="_blank">GitHub Profile</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2026 Kun Li · Hosted on GitHub Pages (vikenlep.github.io)
+  </footer>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <img id="lightbox-img" src="" alt="Expanded Preview" />
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.card');
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const f = btn.dataset.filter;
+        cards.forEach(c => {
+          c.classList.toggle('hidden', f !== 'all' && c.dataset.cat !== f);
+        });
+      });
+    });
+
+    function openLightbox(src) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  </script>
+</body>
+</html>
